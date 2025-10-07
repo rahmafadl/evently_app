@@ -1,0 +1,13 @@
+flutter_native_splash:
+  background_image_android: "assets/images/splash_light.png"
+  background_image_dark_android: "assets/images/splash_dark.png"
+
+  android_12:
+    #Light Mode
+    image: "assets/images/app_logo.png"
+    branding: "assets/images/branding.png"
+    color: "#F2FEFF"
+    #Dark Mode
+    image_dark: "assets/images/app_logo.png"
+    branding_dark: "assets/images/branding.png"
+    color_dark: "#101127"
