@@ -1,11 +1,24 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:evently_app/screens/home_screen/home_screen.dart';
 import 'package:evently_app/utils/app_routes.dart';
 import 'package:evently_app/utils/app_theme.dart';
 import 'package:flutter/material.dart';
-import 'l10n/app_localizations.dart';
-void main() {
-  runApp(const MyApp());
-}
+// import 'l10n/app_localizations.dart';
+  void main() async{
+    WidgetsFlutterBinding.ensureInitialized();
+    await EasyLocalization.ensureInitialized();
+    runApp(
+      EasyLocalization(
+        supportedLocales: [
+          Locale('en'),
+          Locale('ar'),
+        ],
+        path: 'assets/translations',
+        fallbackLocale: Locale('en'),
+        child: MyApp(),
+      ),
+    );
+  }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -20,9 +33,13 @@ class MyApp extends StatelessWidget {
       },
       theme: AppTheme.lightMode,
       darkTheme: AppTheme.darkMode,
-      locale: Locale('en'),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: context.localizationDelegates,
+      supportedLocales: context.supportedLocales,
+      locale: context.locale,
+
+      // locale: Locale('en'),
+      // localizationsDelegates: AppLocalizations.localizationsDelegates,
+      // supportedLocales: AppLocalizations.supportedLocales,
     );
   }
 }

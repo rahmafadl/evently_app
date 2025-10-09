@@ -18,11 +18,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get arabic => 'العربية';
 
   @override
-  String get theme => 'النمط';
+  String get theme => 'المظهر';
 
   @override
-  String get dark => 'ليلي';
+  String get dark => 'الوضع الليلي';
 
   @override
-  String get light => 'نهاري';
+  String get light => 'الوضع النهاري';
 }
