@@ -15,8 +15,6 @@ import 'package:provider/provider.dart';
             Locale('en'),Locale('ar'),
           ],
           path: 'assets/translations',
-          fallbackLocale: Locale('en'),
-          // startLocale: Locale('ar'),
           child: ChangeNotifierProvider(
             create : (context) => AppLocaleProvider(),
               child: MyApp()),
@@ -40,8 +38,8 @@ class MyApp extends StatelessWidget {
       darkTheme: AppTheme.darkMode,
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
-      locale: Locale(languageProvider.appLanguage),
-
+      locale: Locale(languageProvider.appLanguage)
+        
       // locale: Locale('en'),
       // localizationsDelegates: AppLocalizations.localizationsDelegates,
       // supportedLocales: AppLocalizations.supportedLocales,

@@ -1,4 +1,8 @@
 {
-  "hello": "Hello",
-  "theme": "Theme"
+  "language" : "Language",
+  "english" : "English",
+  "arabic" : "Arabic",
+  "theme" : "Theme",
+  "dark" : "Dark",
+  "light" : "Light"
 }

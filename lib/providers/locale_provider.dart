@@ -1,13 +1,15 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 
 class AppLocaleProvider extends ChangeNotifier {
-  String appLanguage = 'en' ;
+  String appLanguage = 'ar' ;
 
-  void changLanguage (String newLanguage) {
+  void changLanguage(BuildContext context, String newLanguage) async {
     if (appLanguage == newLanguage){
       return;
-  }
-    appLanguage == newLanguage ;
+    }
+    appLanguage = newLanguage;
+    await context.setLocale(Locale(appLanguage));
     notifyListeners();
   }
 }
