@@ -1,26 +1,21 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:evently_app/providers/locale_provider.dart';
 import 'package:evently_app/screens/home_screen/home_screen.dart';
 import 'package:evently_app/utils/app_routes.dart';
 import 'package:evently_app/utils/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-// import 'l10n/app_localizations.dart';
-  void main() async{
-    WidgetsFlutterBinding.ensureInitialized();
-    await EasyLocalization.ensureInitialized();
-    runApp(
-     EasyLocalization(
-          supportedLocales: [
-            Locale('en'),Locale('ar'),
-          ],
-          path: 'assets/translations',
-          child: ChangeNotifierProvider(
-            create : (context) => AppLocaleProvider(),
-              child: MyApp()),
-        ),
-    );
-  }
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'l10n/app_localizations.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(
+    ChangeNotifierProvider(
+        create: (context) => AppLocaleProvider(),
+        child: MyApp()
+    ),
+  );
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -30,19 +25,23 @@ class MyApp extends StatelessWidget {
     var languageProvider = Provider.of<AppLocaleProvider>(context);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+       routes: {
+        AppRoutes.homeRouteName : (_)=> HomeScreen()
+       },
       initialRoute: AppRoutes.homeRouteName,
-      routes: {
-        AppRoutes.homeRouteName : (context) => HomeScreen(),
-      },
       theme: AppTheme.lightMode,
       darkTheme: AppTheme.darkMode,
-      localizationsDelegates: context.localizationDelegates,
-      supportedLocales: context.supportedLocales,
-      locale: Locale(languageProvider.appLanguage)
-        
-      // locale: Locale('en'),
-      // localizationsDelegates: AppLocalizations.localizationsDelegates,
-      // supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: [
+        Locale('en'),
+        Locale('ar'),
+      ],
+      locale: Locale(languageProvider.appLanguage),
     );
   }
 }
